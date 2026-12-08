@@ -13,6 +13,56 @@
       "description": "A case-based tennis observation and market-data intelligence application. Operational readiness must be established through verified collection, data quality, security, and monitoring tests.",
       "dataClassification": "restricted-project-data",
       "notes": "Public registry entry only. Do not add credentials, private endpoints, user records, or operational secrets."
+    },
+    {
+      "id": "ai-development-automation",
+      "name": "AI Development & Automation",
+      "category": "ecosystem-platform",
+      "status": "building",
+      "repository": "flickscience/polymarket-live-speed-test",
+      "integrationMode": "github-workflows",
+      "description": "Reusable agent, developer workflow, CI, testing and release automation.",
+      "dataClassification": "public-safe"
+    },
+    {
+      "id": "model-and-intelligence-layer",
+      "name": "Model & Intelligence Layer",
+      "category": "shared-platform",
+      "status": "proposed",
+      "repository": null,
+      "integrationMode": "provider-adapters",
+      "description": "Provider-agnostic model routing, local inference, evaluation and memory interfaces.",
+      "dataClassification": "internal"
+    },
+    {
+      "id": "agent-runtime",
+      "name": "Agent Runtime",
+      "category": "shared-platform",
+      "status": "proposed",
+      "repository": null,
+      "integrationMode": "versioned-api",
+      "description": "Permissioned agent execution, tool registry, durable tasks, memory and observability.",
+      "dataClassification": "internal"
+    },
+    {
+      "id": "authorized-security-research",
+      "name": "Authorized Security Research Workflows",
+      "category": "specialist-workflow",
+      "status": "proposed",
+      "repository": null,
+      "integrationMode": "isolated-workflow",
+      "description": "Scope-bound reconnaissance, safe validation, manual verification and responsible reporting for explicitly authorized programs.",
+      "dataClassification": "restricted"
+    },
+    {
+      "id": "infrastructure-operations",
+      "name": "Infrastructure & Operations",
+      "category": "shared-platform",
+      "status": "proposed",
+      "repository": null,
+      "integrationMode": "deployment-contracts",
+      "description": "Cost-aware hosting, databases, queues, backups, monitoring and recovery.",
+      "dataClassification": "internal"
     }
   ]
 }
