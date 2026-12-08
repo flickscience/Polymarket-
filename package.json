@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "node scripts/validate-registry.mjs"
+    "validate": "node scripts/validate-registry.mjs",
+    "model:smoke": "node scripts/smoke-local-model.mjs",
+    "model:check": "node --check scripts/smoke-local-model.mjs"
   }
 }
