@@ -1,33 +1,34 @@
-# Polymarket Sports Odds — corrected prototype
+# AI Ecosystem Core
 
-Read-only Node.js dashboard. It discovers an event by slug through Gamma, preserves actual outcomes/token IDs, gets CLOB book snapshots, and streams public Market WebSocket updates.
+The central architecture and integration contract for the FlickScience AI ecosystem.
 
-## Run
-Requires Node.js 20+ and internet access.
-```bash
-npm install
-npm start
-```
-Open http://localhost:3000. The input accepts `atp-nardi-holmgre-2026-10-13` or a full Polymarket sports URL. Load the WTA event separately with `wta-pohanko-wan-2026-10-13`. Each loaded event is rendered separately; do not merge their books.
+This repository is the **control plane for architecture**, not a dumping ground for every application's source code. It defines project boundaries, shared contracts, governance, integration standards, and the ecosystem registry. Executable products remain in their own repositories or deployment workspaces and integrate through documented interfaces.
 
-## Display semantics
-- Prices shown are **decimal odds** (`1 / CLOB price`), to 3 decimal places.
-- “Ask odds (buy)” derives from the lowest ask; “Bid odds (sell)” derives from the highest bid.
-- Size is the top level's share quantity, not guaranteed fill size for an arbitrary stake.
-- Actual market outcome labels are preserved. These columns are not automatically labelled BACK/LAY because Polymarket outcome tokens and exchange-style lay semantics are not universally equivalent.
-- Market metadata volume/liquidity are Gamma-reported fields, not executable size at the displayed price.
+## Ecosystem principles
 
-## Data flow
-- Gamma API: event/market metadata and outcome-to-token mapping.
-- CLOB REST `/book`: initial snapshot/fallback.
-- Public CLOB Market WebSocket: snapshots and level changes.
-- Express: browser-facing proxy and WebSocket relay.
+- **Modular by default:** each product or capability has a clear owner, interface, and lifecycle.
+- **GitHub-centred:** source history, review, CI, releases, and project integration are coordinated here.
+- **API-first:** projects integrate through versioned, documented contracts rather than hidden coupling.
+- **Evidence-led:** decisions, tests, operational status, and known limitations are recorded.
+- **Secure by default:** no credentials, personal data, production URLs containing secrets, or private operational details in this public repository.
+- **Human approval for irreversible actions:** deployments, paid resources, production changes, and real-money operations require explicit approval.
 
-No wallet, API key, or private credentials are needed for these public read-only endpoints.
+## Repository map
 
-## Known limitations
-This is still a prototype, not a production-grade exchange engine. The browser applies `book` snapshots and `price_change` level replacements, removes levels with size zero, and marks books unsynced after disconnect. Snapshot-vs-stream timing can still require stricter reconciliation in a production deployment; stale state is not a substitute for a guaranteed gap-free feed. There is no stake-specific depth-walking average price, fees calculation, sports-score feed, or automatic all-sports event discovery. Only markets returned for the selected Gamma event are displayed. Use live order books as indicative data and independently verify before making decisions.
+- `docs/architecture.md` — ecosystem architecture and boundaries.
+- `docs/decisions/` — architecture decision records.
+- `registry/projects.json` — machine-readable project inventory.
+- `governance/` — contribution, security, and change-control rules.
+- `schemas/` — shared interface schemas as they are stabilised.
 
-## Official docs
-- https://gamma-api.polymarket.com/docs
-- https://docs.polymarket.com/market-data/realtime-data
+## Current integrated projects
+
+The initial registry includes **Tennis Observation Intelligence (TOI)** as an ecosystem project. Its operational data, credentials, and private implementation details do not belong in this public repository.
+
+## Working agreement
+
+The ecosystem owner defines goals and approves consequential actions. Maintainers are responsible for technical design, implementation, tests, security review, and accurate status reporting. Never represent planned or scaffolded work as operationally verified.
+
+## Contributing
+
+Read [the architecture](docs/architecture.md), [governance rules](governance/CONTRIBUTING.md), and [security policy](SECURITY.md) before proposing changes.
