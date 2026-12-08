@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "ecosystem": "FlickScience AI Ecosystem",
+  "projects": [
+    {
+      "id": "tennis-observation-intelligence",
+      "name": "Tennis Observation Intelligence",
+      "slug": "toi",
+      "category": "domain-application",
+      "status": "building",
+      "repository": null,
+      "integrationMode": "versioned-api",
+      "description": "A case-based tennis observation and market-data intelligence application. Operational readiness must be established through verified collection, data quality, security, and monitoring tests.",
+      "dataClassification": "restricted-project-data",
+      "notes": "Public registry entry only. Do not add credentials, private endpoints, user records, or operational secrets."
+    }
+  ]
+}
