@@ -3,7 +3,7 @@ name: Validate ecosystem core
 on:
   pull_request:
   push:
-    branches: [main, ecosystem-foundation]
+    branches: [main, ecosystem-foundation, workstream/open-source-models]
 
 permissions:
   contents: read
@@ -18,3 +18,5 @@ jobs:
           node-version: 22
       - name: Validate project registry
         run: node scripts/validate-registry.mjs
+      - name: Check local model smoke-test syntax
+        run: npm run model:check
