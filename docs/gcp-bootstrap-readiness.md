@@ -4,8 +4,8 @@
 
 - Google account session is connected to the browser profile.
 - Cloud Console is reachable.
-- The console welcome UI displayed the string `project-cae4c892-fd7a-4a19-b97`, but this string is **not accepted as a verified GCP project ID**.
-- Google Cloud project IDs must be 6–30 characters and follow Google's project-ID syntax. The displayed string is longer than 30 characters, so it is likely a display alias, malformed value, or automation extraction error.
+- The console welcome UI displayed `project-cae4c892-fd7a-4a19-b97`. This string is exactly 30 characters and matches the documented project-ID syntax, so it is a plausible project ID.
+- The exact project ID, numeric project number, lifecycle state, and billing linkage still require CLI/API verification; a welcome-page label alone is not sufficient evidence.
 - Cloud Shell loaded, but browser automation could not enter terminal commands. No commands were executed.
 - Billing UI previously displayed a linked free-trial account and ₹27,732.38 trial credit. This is not a substitute for CLI/API verification of the actual project ID and billing state.
 
