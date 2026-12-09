@@ -21,6 +21,25 @@ Provide a stable, inspectable foundation for a modular AI ecosystem spanning mod
 - Shared libraries are extracted only after at least two real consumers demonstrate a stable common need.
 - No project may read another project's database directly unless an explicitly reviewed integration contract permits it.
 
+## Task routing and model fallback
+
+ChatGPT is the primary orchestrator. When a task is permissible but blocked by a missing tool, runtime, context capacity or execution capability, the orchestrator may delegate a bounded child task to the local Ollama runtime or an approved open-source agent.
+
+This is a capability fallback, never a policy bypass. The same safety, authorization, privacy and scope checks apply before model selection and to every child agent. A prohibited or unauthorized task must stop; it must not be sent to another model to obtain a disallowed result.
+
+The current Ollama workstream records Qwen3.5 2B as the lightweight baseline and Qwen3.5 4B as a comparison candidate. Local inference remains unverified until a device-level smoke test succeeds. A model being listed in configuration does not mean it is installed or operational.
+
+Every child task must have a unique task ID, explicit acceptance criteria, minimum necessary context, data classification, resource budget, allowed operations, and a dedicated branch/worktree or repository. Child outputs are untrusted proposals and require independent validation. See [Task Routing and Local Handoff](architecture/task-routing-and-local-handoff.md) and [ADR-0002](decisions/ADR-0002-local-model-handoff-and-task-isolation.md).
+
+## Task and branch isolation
+
+- One task = one unique task ID and isolated branch/worktree or dedicated repository.
+- Existing base branches and unrelated project capabilities remain unchanged.
+- Multiple workstreams may participate through versioned contracts and coordinated integration PRs.
+- Do not merge unrelated branches merely to make one task possible.
+- Cross-repository integration requires compatibility tests and a reversible integration PR.
+- No deployment, paid service, destructive change, or real-money operation without explicit owner approval.
+
 ## Integration contract
 
 Every cross-project integration must document:
